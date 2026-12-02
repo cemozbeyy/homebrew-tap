@@ -1,6 +1,6 @@
 # Homebrew cask for C2D Terminal (ADR-039). Lives in a personal tap first (e.g. cemozbeyy/homebrew-tap, file
 # Casks/c2d-terminal.rb); homebrew-cask core wants a notarized app plus notability, so that comes later.
-# Per release: bump `version`, paste the DMG digest from build/release/SHA256SUMS. Never point it at an unsigned build.
+# Per release: bump `version`, paste the DMG digest from build/release/SHA256SUMS. Never use an unsigned build.
 cask "c2d-terminal" do
   version "0.1.0"
   sha256 "c397ad6645bbd59904bd37c1d4291373fe02785632fe22f56def4965a93327af"
@@ -15,8 +15,8 @@ cask "c2d-terminal" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sequoia"
   depends_on arch: :arm64
+  depends_on macos: :sequoia
 
   app "C2DTerminal.app"
 
